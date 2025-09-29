@@ -1,0 +1,3212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradigmas de Programación - Presentación Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .slide {
+            display: none;
+            min-height: 100vh;
+        }
+        .slide.active {
+            display: flex;
+        }
+        .code-container {
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        .copy-btn:hover {
+            opacity: 1;
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        .paradigm-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .paradigm-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 font-sans">
+    <!-- Barra de progreso -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-gray-200 z-50">
+        <div class="progress-bar h-full bg-gradient-to-r from-blue-500 to-purple-600" style="width: 5.26%"></div>
+    </div>
+
+    <!-- Controles de navegación -->
+    <div class="fixed bottom-6 right-6 flex gap-3 z-40">
+        <button id="prevBtn" class="bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-colors">
+            <i class="fas fa-chevron-left text-gray-600"></i>
+        </button>
+        <button id="nextBtn" class="bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-colors">
+            <i class="fas fa-chevron-right text-gray-600"></i>
+        </button>
+        <button id="fullscreenBtn" class="bg-white shadow-lg rounded-full p-3 hover:bg-gray-50 transition-colors">
+            <i class="fas fa-expand text-gray-600"></i>
+        </button>
+    </div>
+
+    <!-- Indicador de slide -->
+    <div class="fixed bottom-6 left-6 bg-white shadow-lg rounded-full px-4 py-2 z-40">
+        <span id="slideCounter" class="text-sm font-medium text-gray-600">1 / 19</span>
+    </div>
+
+    <!-- Slide 1: Portada -->
+    <div class="slide active flex-col justify-center items-center text-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-6xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6">
+                Paradigmas de Programación
+            </h1>
+            <p class="text-xl text-gray-600 mb-6 max-w-3xl mx-auto">
+                Una exploración completa de los diferentes enfoques para resolver problemas computacionales
+            </p>
+            
+            <!-- Destacar nuevos paradigmas -->
+            <div class="bg-gradient-to-r from-emerald-50 to-cyan-50 border border-emerald-200 rounded-xl p-6 mb-8 max-w-4xl mx-auto">
+                <div class="flex items-center justify-center mb-4">
+                    <i class="fas fa-sparkles text-emerald-500 text-2xl mr-3"></i>
+                    <h2 class="text-2xl font-bold text-emerald-700">¡Nuevos Paradigmas Añadidos!</h2>
+                    <i class="fas fa-sparkles text-emerald-500 text-2xl ml-3"></i>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg p-4 shadow-sm border-l-4 border-orange-400">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-bolt text-orange-500 text-xl mr-2"></i>
+                            <h3 class="font-bold text-orange-700">Programación Paralela</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Ejecución simultánea de múltiples tareas para optimizar el rendimiento</p>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="bg-orange-100 text-orange-700 text-xs px-2 py-1 rounded">Threading</span>
+                            <span class="bg-orange-100 text-orange-700 text-xs px-2 py-1 rounded">Concurrencia</span>
+                            <span class="bg-orange-100 text-orange-700 text-xs px-2 py-1 rounded">Sincronización</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-sm border-l-4 border-teal-400">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-network-wired text-teal-500 text-xl mr-2"></i>
+                            <h3 class="font-bold text-teal-700">Programación Distribuida</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Sistemas que operan coordinadamente en múltiples máquinas</p>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="bg-teal-100 text-teal-700 text-xs px-2 py-1 rounded">Microservicios</span>
+                            <span class="bg-teal-100 text-teal-700 text-xs px-2 py-1 rounded">Escalabilidad</span>
+                            <span class="bg-teal-100 text-teal-700 text-xs px-2 py-1 rounded">Tolerancia a fallos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid completo de paradigmas -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="paradigm-card bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-all">
+                    <i class="fas fa-cogs text-blue-500 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium mb-1">Imperativo</p>
+                    <p class="text-xs text-gray-500">Instrucciones secuenciales</p>
+                </div>
+                <div class="paradigm-card bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-all">
+                    <i class="fas fa-layer-group text-green-500 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium mb-1">Procedimental</p>
+                    <p class="text-xs text-gray-500">Funciones y módulos</p>
+                </div>
+                <div class="paradigm-card bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-all">
+                    <i class="fas fa-cube text-purple-500 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium mb-1">Orientado a Objetos</p>
+                    <p class="text-xs text-gray-500">Clases y herencia</p>
+                </div>
+                <div class="paradigm-card bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-all">
+                    <i class="fas fa-function text-yellow-500 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium mb-1">Funcional</p>
+                    <p class="text-xs text-gray-500">Funciones puras</p>
+                </div>
+                <div class="paradigm-card bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-all">
+                    <i class="fas fa-brain text-red-500 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium mb-1">Lógico</p>
+                    <p class="text-xs text-gray-500">Reglas y hechos</p>
+                </div>
+                <div class="paradigm-card bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-all">
+                    <i class="fas fa-sync-alt text-indigo-500 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium mb-1">Reactivo</p>
+                    <p class="text-xs text-gray-500">Eventos y streams</p>
+                </div>
+                <div class="paradigm-card bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-4 shadow-md hover:shadow-lg transition-all border-2 border-orange-300">
+                    <i class="fas fa-bolt text-orange-500 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium mb-1">Paralela</p>
+                    <p class="text-xs text-orange-600">Concurrencia</p>
+                    <span class="inline-block bg-orange-200 text-orange-800 text-xs px-2 py-1 rounded-full mt-1">¡Nuevo!</span>
+                </div>
+                <div class="paradigm-card bg-gradient-to-br from-teal-50 to-teal-100 rounded-lg p-4 shadow-md hover:shadow-lg transition-all border-2 border-teal-300">
+                    <i class="fas fa-network-wired text-teal-500 text-2xl mb-2"></i>
+                    <p class="text-sm font-medium mb-1">Distribuida</p>
+                    <p class="text-xs text-teal-600">Sistemas distribuidos</p>
+                    <span class="inline-block bg-teal-200 text-teal-800 text-xs px-2 py-1 rounded-full mt-1">¡Nuevo!</span>
+                </div>
+            </div>
+
+            <!-- Información adicional -->
+            <div class="bg-white rounded-xl p-6 shadow-lg mb-6 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                    <div class="text-center">
+                        <i class="fas fa-code text-blue-500 text-3xl mb-3"></i>
+                        <h3 class="font-bold text-gray-800 mb-2">8 Paradigmas</h3>
+                        <p class="text-sm text-gray-600">Desde imperativos hasta distribuidos, cubrimos los enfoques más importantes</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-play-circle text-green-500 text-3xl mb-3"></i>
+                        <h3 class="font-bold text-gray-800 mb-2">Demos Interactivos</h3>
+                        <p class="text-sm text-gray-600">Ejemplos prácticos y ejecutables para cada paradigma</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-quiz text-purple-500 text-3xl mb-3"></i>
+                        <h3 class="font-bold text-gray-800 mb-2">Quiz Final</h3>
+                        <p class="text-sm text-gray-600">Pon a prueba tus conocimientos con preguntas interactivas</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-3 rounded-lg font-medium hover:shadow-lg transition-all transform hover:scale-105" onclick="nextSlide()">
+                <i class="fas fa-rocket mr-2"></i>Comenzar Presentación
+            </button>
+        </div>
+    </div>
+
+    <!-- Slide 2: Paradigma Imperativo -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-cogs text-blue-500 mr-3"></i>
+                Paradigma Imperativo
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Definición</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Paradigma basado en la <strong>arquitectura de Von Neumann</strong>, donde el programa es una secuencia de instrucciones que modifican el estado del sistema mediante asignaciones y estructuras de control.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Características Clave</h3>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Estado mutable:</strong> Las variables pueden cambiar su valor durante la ejecución
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Ejecución secuencial:</strong> Las instrucciones se ejecutan una tras otra en orden
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Asignaciones explícitas:</strong> Uso del operador = para modificar valores
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Estructuras de control:</strong> if, while, for para dirigir el flujo del programa
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                            <h4 class="font-semibold text-blue-800 mb-2">
+                                <i class="fas fa-lightbulb mr-2"></i>Ventajas
+                            </h4>
+                            <ul class="text-sm text-blue-700 space-y-1">
+                                <li>• Fácil de entender y aprender</li>
+                                <li>• Control directo sobre el hardware</li>
+                                <li>• Eficiencia en el uso de memoria</li>
+                                <li>• Amplio soporte en lenguajes populares</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-4 p-4 bg-orange-50 rounded-lg border-l-4 border-orange-400">
+                            <h4 class="font-semibold text-orange-800 mb-2">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>Desafíos
+                            </h4>
+                            <ul class="text-sm text-orange-700 space-y-1">
+                                <li>• Dificultad para manejar programas complejos</li>
+                                <li>• Propenso a errores de estado</li>
+                                <li>• Código menos reutilizable</li>
+                                <li>• Debugging complejo en aplicaciones grandes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Modelo de Von Neumann</h3>
+                        <svg viewBox="0 0 400 300" class="w-full h-48">
+                            <!-- CPU -->
+                            <rect x="50" y="50" width="80" height="60" fill="#3B82F6" rx="5"/>
+                            <text x="90" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">CPU</text>
+                            
+                            <!-- Memoria -->
+                            <rect x="200" y="50" width="80" height="60" fill="#10B981" rx="5"/>
+                            <text x="240" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Memoria</text>
+                            
+                            <!-- Almacenamiento -->
+                            <rect x="50" y="180" width="80" height="60" fill="#F59E0B" rx="5"/>
+                            <text x="90" y="215" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Storage</text>
+                            
+                            <!-- E/S -->
+                            <rect x="200" y="180" width="80" height="60" fill="#EF4444" rx="5"/>
+                            <text x="240" y="215" text-anchor="middle" fill="white" font-size="12" font-weight="bold">I/O</text>
+                            
+                            <!-- Flechas -->
+                            <path d="M 130 80 L 200 80" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead)"/>
+                            <path d="M 200 90 L 130 90" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead)"/>
+                            
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#374151"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md code-container">
+                        <button class="copy-btn bg-gray-800 text-white px-3 py-1 rounded text-xs" onclick="copyCode(this)">
+                            <i class="fas fa-copy mr-1"></i>Copiar
+                        </button>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Ejemplo en C</h3>
+                        <pre><code class="language-c">#include <stdio.h>
+
+int main() {
+    // Estado mutable
+    int contador = 0;
+    int suma = 0;
+    
+    // Ejecución secuencial
+    for(int i = 1; i <= 10; i++) {
+        contador++;           // Asignación
+        suma += i;           // Modificación de estado
+        
+        // Control de flujo explícito
+        if(suma > 30) {
+            printf("Suma excede 30: %d\n", suma);
+            break;
+        }
+    }
+    
+    printf("Contador: %d, Suma: %d\n", contador, suma);
+    return 0;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Paradigma Procedimental -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-layer-group text-green-500 mr-3"></i>
+                Paradigma Procedimental
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Definición</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Extensión del paradigma imperativo que organiza el código en <strong>procedimientos o funciones</strong>, promoviendo la <strong>descomposición funcional</strong> y el principio "divide y vencerás".
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Características</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Call Stack</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Paso de parámetros</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Ámbito estático</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Recursión y tail-call</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Estructura del Programa</h3>
+                        <svg viewBox="0 0 300 200" class="w-full h-40">
+                            <!-- Programa principal -->
+                            <rect x="100" y="20" width="100" height="40" fill="#3B82F6" rx="5"/>
+                            <text x="150" y="45" text-anchor="middle" fill="white" font-size="12" font-weight="bold">main()</text>
+                            
+                            <!-- Funciones -->
+                            <rect x="20" y="120" width="60" height="30" fill="#10B981" rx="3"/>
+                            <text x="50" y="140" text-anchor="middle" fill="white" font-size="10">funcion_A()</text>
+                            
+                            <rect x="120" y="120" width="60" height="30" fill="#10B981" rx="3"/>
+                            <text x="150" y="140" text-anchor="middle" fill="white" font-size="10">funcion_B()</text>
+                            
+                            <rect x="220" y="120" width="60" height="30" fill="#10B981" rx="3"/>
+                            <text x="250" y="140" text-anchor="middle" fill="white" font-size="10">funcion_C()</text>
+                            
+                            <!-- Flechas -->
+                            <path d="M 130 60 L 50 120" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead2)"/>
+                            <path d="M 150 60 L 150 120" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead2)"/>
+                            <path d="M 170 60 L 250 120" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead2)"/>
+                            
+                            <defs>
+                                <marker id="arrowhead2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#374151"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md code-container">
+                        <button class="copy-btn bg-gray-800 text-white px-3 py-1 rounded text-xs" onclick="copyCode(this)">
+                            <i class="fas fa-copy mr-1"></i>Copiar
+                        </button>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Ejemplo en C</h3>
+                        <pre><code class="language-c">// Recursión con análisis de call stack
+long factorial(int n) {
+    if (n <= 1) return 1;  // Caso base
+    return n * factorial(n - 1);  // Llamada recursiva
+}
+
+// Versión iterativa para comparación
+long factorial_iter(int n) {
+    long result = 1;
+    for(int i = 2; i <= n; i++) {
+        result *= i;
+    }
+    return result;
+}
+
+// Paso por referencia
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main() {
+    int x = 5, y = 10;
+    printf("Factorial recursivo: %ld\n", factorial(5));
+    printf("Factorial iterativo: %ld\n", factorial_iter(5));
+    
+    swap(&x, &y);
+    printf("Después del swap: x=%d, y=%d\n", x, y);
+    return 0;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Paradigma Orientado a Objetos -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-cube text-purple-500 mr-3"></i>
+                Paradigma Orientado a Objetos
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Definición</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Paradigma que organiza el software como una <strong>colección de objetos</strong> que interactúan entre sí, encapsulando datos y comportamientos en entidades cohesivas.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Pilares Fundamentales</h3>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-blue-400 pl-4 py-2 bg-blue-50">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-shield-alt text-blue-500 mr-2"></i>
+                                    <strong class="text-blue-800">Encapsulación</strong>
+                                </div>
+                                <p class="text-sm text-blue-700">Oculta los detalles internos y expone solo interfaces necesarias</p>
+                            </div>
+                            
+                            <div class="border-l-4 border-green-400 pl-4 py-2 bg-green-50">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-sitemap text-green-500 mr-2"></i>
+                                    <strong class="text-green-800">Herencia</strong>
+                                </div>
+                                <p class="text-sm text-green-700">Permite crear nuevas clases basadas en clases existentes</p>
+                            </div>
+                            
+                            <div class="border-l-4 border-purple-400 pl-4 py-2 bg-purple-50">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-shapes text-purple-500 mr-2"></i>
+                                    <strong class="text-purple-800">Polimorfismo</strong>
+                                </div>
+                                <p class="text-sm text-purple-700">Objetos de diferentes tipos pueden responder a la misma interfaz</p>
+                            </div>
+                            
+                            <div class="border-l-4 border-orange-400 pl-4 py-2 bg-orange-50">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-eye text-orange-500 mr-2"></i>
+                                    <strong class="text-orange-800">Abstracción</strong>
+                                </div>
+                                <p class="text-sm text-orange-700">Simplifica la complejidad mostrando solo características esenciales</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 grid grid-cols-2 gap-4">
+                            <div class="bg-emerald-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-emerald-800 text-sm mb-1">
+                                    <i class="fas fa-thumbs-up mr-1"></i>Ventajas
+                                </h4>
+                                <ul class="text-xs text-emerald-700 space-y-1">
+                                    <li>• Reutilización de código</li>
+                                    <li>• Mantenimiento simplificado</li>
+                                    <li>• Modelado natural del mundo real</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg">
+                                <h4 class="font-semibold text-red-800 text-sm mb-1">
+                                    <i class="fas fa-exclamation-circle mr-1"></i>Desafíos
+                                </h4>
+                                <ul class="text-xs text-red-700 space-y-1">
+                                    <li>• Complejidad en jerarquías profundas</li>
+                                    <li>• Overhead de memoria</li>
+                                    <li>• Curva de aprendizaje</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Jerarquía de Clases</h3>
+                        <svg viewBox="0 0 300 200" class="w-full h-40">
+                            <!-- Clase base -->
+                            <rect x="100" y="20" width="100" height="40" fill="#8B5CF6" rx="5"/>
+                            <text x="150" y="45" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Animal</text>
+                            
+                            <!-- Clases derivadas -->
+                            <rect x="20" y="120" width="80" height="30" fill="#06B6D4" rx="3"/>
+                            <text x="60" y="140" text-anchor="middle" fill="white" font-size="10">Mamífero</text>
+                            
+                            <rect x="120" y="120" width="60" height="30" fill="#06B6D4" rx="3"/>
+                            <text x="150" y="140" text-anchor="middle" fill="white" font-size="10">Ave</text>
+                            
+                            <rect x="200" y="120" width="60" height="30" fill="#06B6D4" rx="3"/>
+                            <text x="230" y="140" text-anchor="middle" fill="white" font-size="10">Pez</text>
+                            
+                            <!-- Flechas de herencia -->
+                            <path d="M 130 60 L 60 120" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead3)"/>
+                            <path d="M 150 60 L 150 120" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead3)"/>
+                            <path d="M 170 60 L 230 120" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead3)"/>
+                            
+                            <defs>
+                                <marker id="arrowhead3" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#374151"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md code-container">
+                        <button class="copy-btn bg-gray-800 text-white px-3 py-1 rounded text-xs" onclick="copyCode(this)">
+                            <i class="fas fa-copy mr-1"></i>Copiar
+                        </button>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Ejemplo en Java</h3>
+                        <pre><code class="language-java">// Clase abstracta (Abstracción)
+abstract class Animal {
+    protected String nombre;
+    
+    public Animal(String nombre) {
+        this.nombre = nombre;
+    }
+    
+    // Método abstracto (Polimorfismo)
+    public abstract void hacerSonido();
+    
+    // Método concreto
+    public void dormir() {
+        System.out.println(nombre + " está durmiendo");
+    }
+}
+
+// Herencia
+class Perro extends Animal {
+    private String raza; // Encapsulación
+    
+    public Perro(String nombre, String raza) {
+        super(nombre);
+        this.raza = raza;
+    }
+    
+    // Implementación polimórfica
+    @Override
+    public void hacerSonido() {
+        System.out.println(nombre + " ladra: ¡Guau!");
+    }
+    
+    // Getter (Encapsulación)
+    public String getRaza() {
+        return raza;
+    }
+}
+
+// Uso
+Animal miPerro = new Perro("Rex", "Labrador");
+miPerro.hacerSonido(); // Polimorfismo
+miPerro.dormir();</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Paradigma Funcional -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-function text-orange-500 mr-3"></i>
+                Paradigma Funcional
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Definición</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Paradigma basado en el <strong>cálculo lambda</strong> que trata la computación como la evaluación de <strong>funciones matemáticas</strong>, evitando el estado mutable y los efectos secundarios.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Conceptos Clave</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-lock text-blue-500 mr-2"></i>Inmutabilidad</li>
+                            <li class="flex items-center"><i class="fas fa-arrow-right text-green-500 mr-2"></i>Funciones puras</li>
+                            <li class="flex items-center"><i class="fas fa-layer-group text-purple-500 mr-2"></i>Funciones de orden superior</li>
+                            <li class="flex items-center"><i class="fas fa-recycle text-orange-500 mr-2"></i>Recursión</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Composición de Funciones</h3>
+                        <svg viewBox="0 0 300 150" class="w-full h-32">
+                            <!-- Función f -->
+                            <circle cx="50" cy="75" r="25" fill="#F59E0B" stroke="#D97706" stroke-width="2"/>
+                            <text x="50" y="80" text-anchor="middle" fill="white" font-size="14" font-weight="bold">f</text>
+                            
+                            <!-- Función g -->
+                            <circle cx="150" cy="75" r="25" fill="#10B981" stroke="#059669" stroke-width="2"/>
+                            <text x="150" y="80" text-anchor="middle" fill="white" font-size="14" font-weight="bold">g</text>
+                            
+                            <!-- Función h -->
+                            <circle cx="250" cy="75" r="25" fill="#8B5CF6" stroke="#7C3AED" stroke-width="2"/>
+                            <text x="250" y="80" text-anchor="middle" fill="white" font-size="14" font-weight="bold">h</text>
+                            
+                            <!-- Flechas -->
+                            <path d="M 75 75 L 125 75" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead4)"/>
+                            <path d="M 175 75 L 225 75" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead4)"/>
+                            
+                            <!-- Etiquetas -->
+                            <text x="100" y="65" text-anchor="middle" fill="#374151" font-size="10">compose</text>
+                            <text x="200" y="65" text-anchor="middle" fill="#374151" font-size="10">compose</text>
+                            
+                            <!-- Resultado -->
+                            <text x="150" y="130" text-anchor="middle" fill="#374151" font-size="12" font-weight="bold">h(g(f(x)))</text>
+                            
+                            <defs>
+                                <marker id="arrowhead4" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#374151"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md code-container">
+                        <button class="copy-btn bg-gray-800 text-white px-3 py-1 rounded text-xs" onclick="copyCode(this)">
+                            <i class="fas fa-copy mr-1"></i>Copiar
+                        </button>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Ejemplo en JavaScript</h3>
+                        <pre><code class="language-javascript">// Funciones puras (sin efectos secundarios)
+const sumar = (a, b) => a + b;
+const multiplicar = (a, b) => a * b;
+const cuadrado = x => x * x;
+
+// Función de orden superior
+const map = (fn, array) => array.map(fn);
+const filter = (predicate, array) => array.filter(predicate);
+const reduce = (fn, initial, array) => array.reduce(fn, initial);
+
+// Composición de funciones
+const compose = (f, g) => x => f(g(x));
+const pipe = (...fns) => x => fns.reduce((acc, fn) => fn(acc), x);
+
+// Ejemplo práctico: procesamiento de datos
+const numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+// Estilo funcional: inmutable y declarativo
+const resultado = pipe(
+    arr => filter(x => x % 2 === 0, arr),  // Filtrar pares
+    arr => map(cuadrado, arr),             // Elevar al cuadrado
+    arr => reduce(sumar, 0, arr)           // Sumar todos
+)(numeros);
+
+console.log(resultado); // 220
+
+// Recursión (sin bucles)
+const factorial = n => 
+    n <= 1 ? 1 : n * factorial(n - 1);
+
+// Memoización para optimización
+const memoize = fn => {
+    const cache = new Map();
+    return (...args) => {
+        const key = JSON.stringify(args);
+        if (cache.has(key)) return cache.get(key);
+        const result = fn(...args);
+        cache.set(key, result);
+        return result;
+    };
+};
+
+const fibMemo = memoize(n => 
+    n <= 1 ? n : fibMemo(n - 1) + fibMemo(n - 2)
+);</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Paradigma Lógico -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-brain text-indigo-500 mr-3"></i>
+                Paradigma Lógico
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Definición</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Paradigma basado en la <strong>lógica formal</strong> y el <strong>cálculo de predicados</strong>. Los programas son conjuntos de hechos y reglas, y la ejecución consiste en hacer consultas que el sistema resuelve mediante <strong>inferencia lógica</strong>.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Componentes</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-database text-blue-500 mr-2"></i>Hechos (Facts)</li>
+                            <li class="flex items-center"><i class="fas fa-sitemap text-green-500 mr-2"></i>Reglas (Rules)</li>
+                            <li class="flex items-center"><i class="fas fa-search text-purple-500 mr-2"></i>Consultas (Queries)</li>
+                            <li class="flex items-center"><i class="fas fa-cogs text-orange-500 mr-2"></i>Motor de inferencia</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Proceso de Inferencia</h3>
+                        <svg viewBox="0 0 300 200" class="w-full h-40">
+                            <!-- Base de conocimiento -->
+                            <rect x="20" y="20" width="100" height="60" fill="#3B82F6" rx="5"/>
+                            <text x="70" y="45" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Base de</text>
+                            <text x="70" y="60" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Conocimiento</text>
+                            
+                            <!-- Motor de inferencia -->
+                            <rect x="180" y="20" width="100" height="60" fill="#10B981" rx="5"/>
+                            <text x="230" y="45" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Motor de</text>
+                            <text x="230" y="60" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Inferencia</text>
+                            
+                            <!-- Consulta -->
+                            <rect x="20" y="120" width="80" height="40" fill="#F59E0B" rx="5"/>
+                            <text x="60" y="145" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Consulta</text>
+                            
+                            <!-- Respuesta -->
+                            <rect x="200" y="120" width="80" height="40" fill="#EF4444" rx="5"/>
+                            <text x="240" y="145" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Respuesta</text>
+                            
+                            <!-- Flechas -->
+                            <path d="M 120 50 L 180 50" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead5)"/>
+                            <path d="M 100 140 L 200 140" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead5)"/>
+                            <path d="M 230 80 L 230 120" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead5)"/>
+                            
+                            <defs>
+                                <marker id="arrowhead5" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#374151"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md code-container">
+                        <button class="copy-btn bg-gray-800 text-white px-3 py-1 rounded text-xs" onclick="copyCode(this)">
+                            <i class="fas fa-copy mr-1"></i>Copiar
+                        </button>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Ejemplo en Prolog</h3>
+                        <pre><code class="language-prolog">% Hechos: relaciones familiares
+padre(juan, maria).
+padre(juan, carlos).
+padre(carlos, ana).
+padre(carlos, luis).
+madre(sofia, maria).
+madre(sofia, carlos).
+madre(maria, ana).
+madre(maria, luis).
+
+% Reglas: definiciones lógicas
+abuelo(X, Z) :- padre(X, Y), padre(Y, Z).
+abuelo(X, Z) :- padre(X, Y), madre(Y, Z).
+
+abuela(X, Z) :- madre(X, Y), padre(Y, Z).
+abuela(X, Z) :- madre(X, Y), madre(Y, Z).
+
+hermano(X, Y) :- 
+    padre(Z, X), 
+    padre(Z, Y), 
+    madre(W, X), 
+    madre(W, Y), 
+    X \= Y.
+
+% Consultas (ejemplos):
+% ?- padre(juan, maria).     % true
+% ?- abuelo(juan, ana).      % true
+% ?- hermano(maria, carlos). % true
+% ?- hermano(X, maria).      % X = carlos
+
+% Regla recursiva: ancestro
+ancestro(X, Y) :- padre(X, Y).
+ancestro(X, Y) :- madre(X, Y).
+ancestro(X, Y) :- padre(X, Z), ancestro(Z, Y).
+ancestro(X, Y) :- madre(X, Z), ancestro(Z, Y).
+
+% Consulta recursiva:
+% ?- ancestro(juan, luis).   % true (juan -> carlos -> luis)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Paradigma Reactivo -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-bolt text-yellow-500 mr-3"></i>
+                Paradigma Reactivo
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Definición</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Paradigma centrado en <strong>flujos de datos asincrónicos</strong> y la <strong>propagación de cambios</strong>. Los sistemas reaccionan automáticamente a eventos y cambios de estado mediante <strong>observables</strong> y <strong>streams</strong>.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Principios Reactivos</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-tachometer-alt text-blue-500 mr-2"></i>Responsivo</li>
+                            <li class="flex items-center"><i class="fas fa-shield-alt text-green-500 mr-2"></i>Resiliente</li>
+                            <li class="flex items-center"><i class="fas fa-expand-arrows-alt text-purple-500 mr-2"></i>Elástico</li>
+                            <li class="flex items-center"><i class="fas fa-paper-plane text-orange-500 mr-2"></i>Orientado a mensajes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Demo Interactivo</h3>
+                        <div class="space-y-3">
+                            <input type="text" id="reactiveInput" placeholder="Escribe algo..." 
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <p class="text-sm text-gray-600 mb-1">Stream de caracteres:</p>
+                                <div id="charStream" class="text-blue-600 font-mono text-sm min-h-[20px]"></div>
+                            </div>
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <p class="text-sm text-gray-600 mb-1">Contador de palabras:</p>
+                                <div id="wordCount" class="text-green-600 font-bold">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Flujo de Datos Reactivo</h3>
+                        <svg viewBox="0 0 300 150" class="w-full h-32">
+                            <!-- Fuente de eventos -->
+                            <circle cx="50" cy="75" r="20" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/>
+                            <text x="50" y="80" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Event</text>
+                            
+                            <!-- Operadores -->
+                            <rect x="110" y="60" width="30" height="30" fill="#10B981" rx="3"/>
+                            <text x="125" y="80" text-anchor="middle" fill="white" font-size="8">map</text>
+                            
+                            <rect x="160" y="60" width="30" height="30" fill="#F59E0B" rx="3"/>
+                            <text x="175" y="80" text-anchor="middle" fill="white" font-size="8">filter</text>
+                            
+                            <!-- Observer -->
+                            <circle cx="250" cy="75" r="20" fill="#EF4444" stroke="#DC2626" stroke-width="2"/>
+                            <text x="250" y="80" text-anchor="middle" fill="white" font-size="9" font-weight="bold">Observer</text>
+                            
+                            <!-- Flechas -->
+                            <path d="M 70 75 L 110 75" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead6)"/>
+                            <path d="M 140 75 L 160 75" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead6)"/>
+                            <path d="M 190 75 L 230 75" stroke="#374151" stroke-width="2" marker-end="url(#arrowhead6)"/>
+                            
+                            <!-- Etiquetas -->
+                            <text x="150" y="110" text-anchor="middle" fill="#374151" font-size="10">Observable Stream</text>
+                            
+                            <defs>
+                                <marker id="arrowhead6" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#374151"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md code-container">
+                        <button class="copy-btn bg-gray-800 text-white px-3 py-1 rounded text-xs" onclick="copyCode(this)">
+                            <i class="fas fa-copy mr-1"></i>Copiar
+                        </button>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Ejemplo con RxJS</h3>
+                        <pre><code class="language-javascript">// Importar RxJS
+import { fromEvent, map, filter, debounceTime, 
+         distinctUntilChanged } from 'rxjs';
+
+// Crear observable desde eventos del DOM
+const input$ = fromEvent(document.getElementById('search'), 'input');
+
+// Pipeline reactivo
+const searchResults$ = input$.pipe(
+    map(event => event.target.value),     // Extraer valor
+    filter(text => text.length > 2),      // Filtrar texto corto
+    debounceTime(300),                    // Esperar 300ms
+    distinctUntilChanged(),               // Evitar duplicados
+    map(query => searchAPI(query))        // Llamar API
+);
+
+// Suscribirse a los resultados
+searchResults$.subscribe({
+    next: results => updateUI(results),
+    error: err => showError(err),
+    complete: () => console.log('Búsqueda completada')
+});
+
+// Ejemplo con múltiples streams
+const clicks$ = fromEvent(button, 'click');
+const timer$ = interval(1000);
+
+// Combinar streams
+const combined$ = combineLatest([clicks$, timer$]).pipe(
+    map(([click, time]) => ({ click, time })),
+    takeUntil(fromEvent(window, 'beforeunload'))
+);
+
+// Manejo de errores reactivo
+const resilientStream$ = apiCall$.pipe(
+    retry(3),                             // Reintentar 3 veces
+    catchError(err => of({ error: err })), // Manejar error
+    timeout(5000)                         // Timeout de 5s
+);</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Programación Paralela -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-tasks text-blue-500 mr-3"></i>
+                Programación Paralela
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-2xl font-semibold mb-4 text-blue-600">
+                        <i class="fas fa-info-circle mr-2"></i>Definición
+                    </h3>
+                    <p class="text-lg mb-6 text-gray-700">
+                        Paradigma que permite la ejecución simultánea de múltiples tareas o procesos 
+                        para mejorar el rendimiento y aprovechar arquitecturas multi-core.
+                    </p>
+                    
+                    <h3 class="text-2xl font-semibold mb-4 text-blue-600">
+                        <i class="fas fa-cogs mr-2"></i>Características Clave
+                    </h3>
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                        <li><strong class="text-blue-600">Concurrencia:</strong> Múltiples hilos de ejecución</li>
+                        <li><strong class="text-blue-600">Sincronización:</strong> Coordinación entre procesos</li>
+                        <li><strong class="text-blue-600">Memoria compartida:</strong> Acceso a recursos comunes</li>
+                        <li><strong class="text-blue-600">Escalabilidad:</strong> Aprovechamiento de múltiples cores</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-2xl font-semibold mb-4 text-blue-600">
+                        <i class="fas fa-sitemap mr-2"></i>Diagrama de Arquitectura
+                    </h3>
+                    <div class="bg-gray-100 p-6 rounded-lg mb-6">
+                        <div class="text-center">
+                            <div class="bg-blue-500 text-white p-3 rounded mb-4 font-semibold">Proceso Principal</div>
+                            <div class="flex justify-center space-x-2 mb-4">
+                                <div class="bg-green-400 text-white p-2 rounded text-sm font-medium">Hilo 1</div>
+                                <div class="bg-green-400 text-white p-2 rounded text-sm font-medium">Hilo 2</div>
+                                <div class="bg-green-400 text-white p-2 rounded text-sm font-medium">Hilo 3</div>
+                                <div class="bg-green-400 text-white p-2 rounded text-sm font-medium">Hilo N</div>
+                            </div>
+                            <div class="bg-yellow-400 text-black p-3 rounded font-semibold">Memoria Compartida</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-white rounded-lg p-6 shadow-md code-container">
+                <button class="copy-btn bg-gray-800 text-white px-3 py-1 rounded text-xs" onclick="copyCode(this)">
+                    <i class="fas fa-copy mr-1"></i>Copiar
+                </button>
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Ejemplo: Python Threading</h3>
+                <pre><code class="language-python">import threading
+import time
+
+def worker(name, delay):
+    """Función que ejecuta cada hilo"""
+    for i in range(3):
+        print(f"Worker {name}: Tarea {i}")
+        time.sleep(delay)
+    print(f"Worker {name}: Completado")
+
+# Crear hilos
+thread1 = threading.Thread(target=worker, args=("A", 1))
+thread2 = threading.Thread(target=worker, args=("B", 1.5))
+thread3 = threading.Thread(target=worker, args=("C", 0.8))
+
+# Ejecutar en paralelo
+print("Iniciando hilos...")
+thread1.start()
+thread2.start()
+thread3.start()
+
+# Esperar finalización de todos los hilos
+thread1.join()
+thread2.join()
+thread3.join()
+
+print("Todos los hilos han terminado")
+
+# Ejemplo con Lock para sincronización
+lock = threading.Lock()
+counter = 0
+
+def increment():
+    global counter
+    for _ in range(100000):
+        with lock:  # Sección crítica
+            counter += 1
+
+# Crear múltiples hilos que incrementan el contador
+threads = []
+for i in range(5):
+    t = threading.Thread(target=increment)
+    threads.append(t)
+    t.start()
+
+# Esperar a que terminen
+for t in threads:
+    t.join()
+
+print(f"Contador final: {counter}")  # Debería ser 500000</code></pre>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 9: Programación Distribuida -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-network-wired text-purple-500 mr-3"></i>
+                Programación Distribuida
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-2xl font-semibold mb-4 text-purple-600">
+                        <i class="fas fa-info-circle mr-2"></i>Definición
+                    </h3>
+                    <p class="text-lg mb-6 text-gray-700">
+                        Paradigma donde los componentes del sistema se ejecutan en múltiples 
+                        computadoras conectadas por red, coordinándose mediante paso de mensajes.
+                    </p>
+                    
+                    <h3 class="text-2xl font-semibold mb-4 text-purple-600">
+                        <i class="fas fa-cogs mr-2"></i>Características Clave
+                    </h3>
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                        <li><strong class="text-purple-600">Descentralización:</strong> Sin punto único de fallo</li>
+                        <li><strong class="text-purple-600">Escalabilidad horizontal:</strong> Agregar más nodos</li>
+                        <li><strong class="text-purple-600">Tolerancia a fallos:</strong> Redundancia y recuperación</li>
+                        <li><strong class="text-purple-600">Comunicación por red:</strong> Protocolos de mensajería</li>
+                    </ul>
+                    
+                    <h3 class="text-2xl font-semibold mb-4 mt-6 text-purple-600">
+                        <i class="fas fa-balance-scale mr-2"></i>Ventajas vs Desventajas
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-green-100 p-3 rounded">
+                            <h4 class="font-semibold text-green-800 mb-2">Ventajas</h4>
+                            <ul class="text-sm text-green-700 space-y-1">
+                                <li>• Alta disponibilidad</li>
+                                <li>• Escalabilidad masiva</li>
+                                <li>• Distribución geográfica</li>
+                                <li>• Tolerancia a fallos</li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-100 p-3 rounded">
+                            <h4 class="font-semibold text-red-800 mb-2">Desventajas</h4>
+                            <ul class="text-sm text-red-700 space-y-1">
+                                <li>• Complejidad de red</li>
+                                <li>• Latencia de comunicación</li>
+                                <li>• Consistencia de datos</li>
+                                <li>• Debugging complejo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-2xl font-semibold mb-4 text-purple-600">
+                        <i class="fas fa-sitemap mr-2"></i>Arquitectura Distribuida
+                    </h3>
+                    <div class="bg-gray-100 p-6 rounded-lg mb-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center">
+                                <div class="bg-purple-500 text-white p-3 rounded mb-2 font-semibold">Nodo A</div>
+                                <div class="bg-gray-300 p-2 rounded text-sm">Servicio Auth</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-purple-500 text-white p-3 rounded mb-2 font-semibold">Nodo B</div>
+                                <div class="bg-gray-300 p-2 rounded text-sm">API Gateway</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-purple-500 text-white p-3 rounded mb-2 font-semibold">Nodo C</div>
+                                <div class="bg-gray-300 p-2 rounded text-sm">Base de Datos</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-purple-500 text-white p-3 rounded mb-2 font-semibold">Nodo D</div>
+                                <div class="bg-gray-300 p-2 rounded text-sm">Cache Redis</div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <div class="bg-yellow-400 text-black p-2 rounded font-semibold">Red de Comunicación</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-white rounded-lg p-6 shadow-md code-container">
+                <button class="copy-btn bg-gray-800 text-white px-3 py-1 rounded text-xs" onclick="copyCode(this)">
+                    <i class="fas fa-copy mr-1"></i>Copiar
+                </button>
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Ejemplo: Microservicios con Node.js</h3>
+                <pre><code class="language-javascript">// Servicio de Usuarios (Puerto 3001)
+const express = require('express');
+const axios = require('axios');
+const app = express();
+
+app.use(express.json());
+
+// Endpoint para obtener usuario
+app.get('/users/:id', async (req, res) => {
+    try {
+        const user = await getUserFromDB(req.params.id);
+        res.json({ success: true, data: user });
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+});
+
+// Comunicación entre servicios
+app.get('/user-profile/:id', async (req, res) => {
+    try {
+        // Obtener datos del usuario
+        const user = await getUserFromDB(req.params.id);
+        
+        // Llamar al servicio de pedidos
+        const ordersResponse = await axios.get(
+            `http://orders-service:3002/orders/user/${req.params.id}`,
+            { timeout: 5000 }
+        );
+        
+        // Llamar al servicio de notificaciones
+        const notificationsResponse = await axios.get(
+            `http://notifications-service:3003/notifications/${req.params.id}`,
+            { timeout: 5000 }
+        );
+        
+        res.json({
+            user,
+            orders: ordersResponse.data,
+            notifications: notificationsResponse.data
+        });
+    } catch (error) {
+        console.error('Error en comunicación entre servicios:', error.message);
+        res.status(500).json({ error: 'Error interno del servidor' });
+    }
+});
+
+// Health check para monitoreo
+app.get('/health', (req, res) => {
+    res.json({ status: 'OK', service: 'users-service', timestamp: new Date() });
+});
+
+app.listen(3001, () => {
+    console.log('Servicio de usuarios ejecutándose en puerto 3001');
+});
+
+// Manejo de errores y circuit breaker
+const CircuitBreaker = require('opossum');
+
+const options = {
+    timeout: 3000,
+    errorThresholdPercentage: 50,
+    resetTimeout: 30000
+};
+
+const breaker = new CircuitBreaker(callExternalService, options);
+breaker.fallback(() => ({ error: 'Servicio no disponible' }));</code></pre>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Slide 10: Comparativa de Paradigmas -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-balance-scale text-blue-500 mr-3"></i>
+                Comparativa de Paradigmas
+            </h2>
+            
+            <div class="bg-white rounded-lg p-6 shadow-md overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="px-4 py-3 text-left font-semibold text-gray-800">Paradigma</th>
+                            <th class="px-4 py-3 text-left font-semibold text-gray-800">Enfoque Principal</th>
+                            <th class="px-4 py-3 text-left font-semibold text-gray-800">Ventajas</th>
+                            <th class="px-4 py-3 text-left font-semibold text-gray-800">Desventajas</th>
+                            <th class="px-4 py-3 text-left font-semibold text-gray-800">Casos de Uso</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-4 py-3 font-medium text-red-600">Imperativo</td>
+                            <td class="px-4 py-3 text-gray-600">Secuencia de comandos</td>
+                            <td class="px-4 py-3 text-gray-600">Control directo, eficiencia</td>
+                            <td class="px-4 py-3 text-gray-600">Complejidad, bugs</td>
+                            <td class="px-4 py-3 text-gray-600">Sistemas embebidos, drivers</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-4 py-3 font-medium text-green-600">Procedimental</td>
+                            <td class="px-4 py-3 text-gray-600">Funciones y procedimientos</td>
+                            <td class="px-4 py-3 text-gray-600">Modularidad, reutilización</td>
+                            <td class="px-4 py-3 text-gray-600">Estado global, acoplamiento</td>
+                            <td class="px-4 py-3 text-gray-600">Aplicaciones científicas</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 font-medium text-purple-600">Orientado a Objetos</td>
+                            <td class="px-4 py-3 text-gray-600">Objetos y clases</td>
+                            <td class="px-4 py-3 text-gray-600">Encapsulación, herencia</td>
+                            <td class="px-4 py-3 text-gray-600">Complejidad, overhead</td>
+                            <td class="px-4 py-3 text-gray-600">Aplicaciones empresariales</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-4 py-3 font-medium text-orange-600">Funcional</td>
+                            <td class="px-4 py-3 text-gray-600">Funciones matemáticas</td>
+                            <td class="px-4 py-3 text-gray-600">Inmutabilidad, paralelismo</td>
+                            <td class="px-4 py-3 text-gray-600">Curva de aprendizaje</td>
+                            <td class="px-4 py-3 text-gray-600">Análisis de datos, ML</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 font-medium text-indigo-600">Lógico</td>
+                            <td class="px-4 py-3 text-gray-600">Hechos y reglas</td>
+                            <td class="px-4 py-3 text-gray-600">Expresividad, inferencia</td>
+                            <td class="px-4 py-3 text-gray-600">Rendimiento limitado</td>
+                            <td class="px-4 py-3 text-gray-600">IA, sistemas expertos</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-4 py-3 font-medium text-yellow-600">Reactivo</td>
+                            <td class="px-4 py-3 text-gray-600">Flujos de datos</td>
+                            <td class="px-4 py-3 text-gray-600">Asincronía, escalabilidad</td>
+                            <td class="px-4 py-3 text-gray-600">Complejidad conceptual</td>
+                            <td class="px-4 py-3 text-gray-600">Aplicaciones web, IoT</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 font-medium text-blue-600">Paralelo</td>
+                            <td class="px-4 py-3 text-gray-600">Ejecución simultánea</td>
+                            <td class="px-4 py-3 text-gray-600">Rendimiento, multi-core</td>
+                            <td class="px-4 py-3 text-gray-600">Sincronización, deadlocks</td>
+                            <td class="px-4 py-3 text-gray-600">Cálculo científico, HPC</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-4 py-3 font-medium text-purple-600">Distribuido</td>
+                            <td class="px-4 py-3 text-gray-600">Sistemas en red</td>
+                            <td class="px-4 py-3 text-gray-600">Escalabilidad, tolerancia</td>
+                            <td class="px-4 py-3 text-gray-600">Latencia, consistencia</td>
+                            <td class="px-4 py-3 text-gray-600">Microservicios, cloud</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-8 grid md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                        Criterios de Selección
+                    </h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Naturaleza del problema</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Requisitos de rendimiento</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Experiencia del equipo</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Mantenibilidad a largo plazo</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Ecosistema y herramientas</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-puzzle-piece text-blue-500 mr-2"></i>
+                        Paradigmas Híbridos
+                    </h3>
+                    <p class="text-gray-600 mb-3">
+                        Los lenguajes modernos combinan múltiples paradigmas:
+                    </p>
+                    <ul class="space-y-1 text-gray-600 text-sm">
+                        <li><strong>JavaScript:</strong> Funcional + OOP + Imperativo</li>
+                        <li><strong>Python:</strong> OOP + Funcional + Procedimental</li>
+                        <li><strong>Scala:</strong> Funcional + OOP</li>
+                        <li><strong>C#:</strong> OOP + Funcional + Imperativo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Quiz Interactivo -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-question-circle text-green-500 mr-3"></i>
+                Quiz Interactivo
+            </h2>
+            
+            <div id="quiz-container" class="bg-white rounded-lg p-8 shadow-md">
+                <div id="question-container">
+                    <h3 id="question-text" class="text-xl font-semibold text-gray-800 mb-6"></h3>
+                    <div id="options-container" class="space-y-3"></div>
+                </div>
+                
+                <div class="flex justify-between items-center mt-8">
+                    <div class="text-sm text-gray-600">
+                        Pregunta <span id="current-question">1</span> de <span id="total-questions">5</span>
+                    </div>
+                    <div class="space-x-3">
+                        <button id="prev-btn" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors" disabled>
+                            <i class="fas fa-arrow-left mr-1"></i>Anterior
+                        </button>
+                        <button id="next-btn" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors" disabled>
+                            Siguiente<i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="results-container" class="hidden">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">¡Quiz Completado!</h3>
+                        <div class="text-6xl mb-4">
+                            <span id="score-emoji">🎉</span>
+                        </div>
+                        <p class="text-xl text-gray-600 mb-2">
+                            Tu puntuación: <span id="final-score" class="font-bold text-blue-600"></span>
+                        </p>
+                        <p id="score-message" class="text-gray-600 mb-6"></p>
+                        <button id="restart-quiz" class="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors">
+                            <i class="fas fa-redo mr-2"></i>Reiniciar Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Recursos y Conclusiones -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-graduation-cap text-blue-500 mr-3"></i>
+                Recursos y Próximos Pasos
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-book text-blue-500 mr-2"></i>
+                            Libros Recomendados
+                        </h3>
+                        <ul class="space-y-2 text-gray-600 text-sm">
+                            <li>• "Structure and Interpretation of Computer Programs" - Abelson & Sussman</li>
+                            <li>• "Design Patterns" - Gang of Four</li>
+                            <li>• "Functional Programming in Scala" - Chiusano & Bjarnason</li>
+                            <li>• "The Art of Prolog" - Sterling & Shapiro</li>
+                            <li>• "Reactive Programming with RxJS" - Sergi Mansilla</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-code text-green-500 mr-2"></i>
+                            Práctica Recomendada
+                        </h3>
+                        <ul class="space-y-2 text-gray-600 text-sm">
+                            <li>• Implementar el mismo problema en diferentes paradigmas</li>
+                            <li>• Contribuir a proyectos open source</li>
+                            <li>• Resolver katas de programación</li>
+                            <li>• Experimentar con lenguajes puros de cada paradigma</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-link text-purple-500 mr-2"></i>
+                            Enlaces Útiles
+                        </h3>
+                        <ul class="space-y-2 text-gray-600 text-sm">
+                            <li>• <a href="#" class="text-blue-500 hover:underline">Coursera - Programming Languages</a></li>
+                            <li>• <a href="#" class="text-blue-500 hover:underline">edX - Introduction to Functional Programming</a></li>
+                            <li>• <a href="#" class="text-blue-500 hover:underline">Codecademy - Object-Oriented Programming</a></li>
+                            <li>• <a href="#" class="text-blue-500 hover:underline">Learn Prolog Now!</a></li>
+                            <li>• <a href="#" class="text-blue-500 hover:underline">ReactiveX Documentation</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-6 text-white">
+                        <h3 class="text-xl font-semibold mb-4">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Conclusión
+                        </h3>
+                        <p class="text-sm leading-relaxed">
+                            Los paradigmas de programación son <strong>herramientas conceptuales</strong> que nos ayudan a abordar problemas desde diferentes perspectivas. 
+                            La clave está en <strong>elegir el paradigma adecuado</strong> para cada situación y combinarlos cuando sea necesario.
+                        </p>
+                        <div class="mt-4 text-center">
+                            <p class="text-lg font-semibold">¡Sigue explorando y programando! 🚀</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Programación Paralela - Introducción -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-microchip text-blue-500 mr-3"></i>
+                Programación Paralela - Profundización
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-question-circle text-blue-500 mr-2"></i>
+                            ¿Qué es la Programación Paralela?
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed mb-4">
+                            La programación paralela es un paradigma que permite la <strong>ejecución simultánea</strong> de múltiples tareas o procesos para resolver un problema de manera más eficiente.
+                        </p>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="text-sm text-blue-800">
+                                <i class="fas fa-lightbulb mr-2"></i>
+                                <strong>Concepto clave:</strong> Dividir un problema grande en subproblemas más pequeños que pueden ejecutarse al mismo tiempo.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-layer-group text-green-500 mr-2"></i>
+                            Tipos de Paralelismo
+                        </h3>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Paralelismo de Datos:</strong> Misma operación en diferentes datos
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-blue-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Paralelismo de Tareas:</strong> Diferentes operaciones ejecutándose simultáneamente
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-arrow-right text-purple-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Paralelismo Pipeline:</strong> Procesamiento en etapas secuenciales
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-chart-line text-orange-500 mr-2"></i>
+                            Evolución del Hardware
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-2">Era Actual</h4>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Procesadores multi-core (4, 8, 16+ núcleos)</li>
+                                    <li>• GPUs con miles de núcleos</li>
+                                    <li>• Sistemas distribuidos en la nube</li>
+                                    <li>• Arquitecturas heterogéneas</li>
+                                </ul>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <p class="text-sm text-yellow-800">
+                                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                                    <strong>Ley de Moore:</strong> El crecimiento en velocidad de un solo núcleo se ha ralentizado, haciendo el paralelismo esencial.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-6 text-white">
+                        <h3 class="text-xl font-semibold mb-4">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Beneficios Principales
+                        </h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>🚀 <strong>Rendimiento:</strong> Reducción significativa en tiempo de ejecución</li>
+                            <li>⚡ <strong>Eficiencia:</strong> Mejor utilización de recursos hardware</li>
+                            <li>📈 <strong>Escalabilidad:</strong> Capacidad de manejar cargas de trabajo mayores</li>
+                            <li>🔄 <strong>Responsividad:</strong> Mejor experiencia de usuario en aplicaciones interactivas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Cuándo Usar Programación Paralela -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-clock text-green-500 mr-3"></i>
+                ¿Cuándo Usar Programación Paralela?
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-green-50 border-l-4 border-green-500 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-green-800 mb-4">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            Casos Ideales
+                        </h3>
+                        <ul class="space-y-3 text-green-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-calculator text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Cálculos Intensivos:</strong> Operaciones matemáticas complejas, simulaciones científicas
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-database text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Procesamiento de Datos:</strong> Análisis de big data, transformaciones masivas
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-image text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Procesamiento de Medios:</strong> Renderizado, compresión de video, filtros de imagen
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-brain text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Machine Learning:</strong> Entrenamiento de modelos, procesamiento de matrices
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-server text-green-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Servidores Web:</strong> Manejo de múltiples requests simultáneos
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-blue-50 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-4">
+                            <i class="fas fa-chart-bar mr-2"></i>
+                            Criterios de Evaluación
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-700">Tamaño del problema</span>
+                                <span class="bg-blue-200 px-2 py-1 rounded text-xs">Grande</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-700">Independencia de datos</span>
+                                <span class="bg-blue-200 px-2 py-1 rounded text-xs">Alta</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-700">Costo de sincronización</span>
+                                <span class="bg-blue-200 px-2 py-1 rounded text-xs">Bajo</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-700">Recursos disponibles</span>
+                                <span class="bg-blue-200 px-2 py-1 rounded text-xs">Multi-core</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-red-50 border-l-4 border-red-500 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-red-800 mb-4">
+                            <i class="fas fa-times-circle mr-2"></i>
+                            Casos No Recomendados
+                        </h3>
+                        <ul class="space-y-3 text-red-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-link text-red-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Alta Dependencia:</strong> Cuando cada paso depende del resultado anterior
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-feather text-red-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Problemas Pequeños:</strong> El overhead supera los beneficios
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-memory text-red-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Limitaciones de Memoria:</strong> Cuando la memoria compartida es un cuello de botella
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bug text-red-500 mr-3 mt-1"></i>
+                                <div>
+                                    <strong>Complejidad Excesiva:</strong> Cuando el debugging se vuelve inmanejable
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-yellow-50 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-yellow-800 mb-4">
+                            <i class="fas fa-balance-scale mr-2"></i>
+                            Ley de Amdahl
+                        </h3>
+                        <p class="text-yellow-700 mb-4">
+                            El speedup máximo está limitado por la porción secuencial del programa.
+                        </p>
+                        <div class="bg-white p-4 rounded border">
+                            <code class="text-sm text-gray-800">
+                                Speedup = 1 / (S + (1-S)/N)
+                            </code>
+                            <p class="text-xs text-gray-600 mt-2">
+                                S = fracción secuencial, N = número de procesadores
+                            </p>
+                        </div>
+                        <div class="mt-4 text-sm text-yellow-700">
+                            <strong>Ejemplo:</strong> Si 10% es secuencial, el speedup máximo es 10x, independientemente del número de cores.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 13: Por Qué Usar Programación Paralela -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-rocket text-purple-500 mr-3"></i>
+                ¿Por Qué Usar Programación Paralela?
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-6 text-white">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-tachometer-alt text-4xl mb-3"></i>
+                            <h3 class="text-xl font-semibold">Rendimiento</h3>
+                        </div>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Reducción dramática en tiempo de ejecución</li>
+                            <li>• Mejor throughput del sistema</li>
+                            <li>• Capacidad de procesar más datos</li>
+                            <li>• Respuesta más rápida al usuario</li>
+                        </ul>
+                        <div class="mt-4 bg-blue-400 p-3 rounded">
+                            <strong>Ejemplo:</strong> Renderizado de video que toma 8 horas puede reducirse a 1 hora con 8 cores.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-blue-500">
+                        <h4 class="font-semibold text-gray-800 mb-3">
+                            <i class="fas fa-chart-line text-blue-500 mr-2"></i>
+                            Casos de Éxito
+                        </h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• Netflix: Procesamiento de video en paralelo</li>
+                            <li>• Google: MapReduce para búsquedas</li>
+                            <li>• Tesla: Simulaciones de conducción autónoma</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-lg p-6 text-white">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-expand-arrows-alt text-4xl mb-3"></i>
+                            <h3 class="text-xl font-semibold">Escalabilidad</h3>
+                        </div>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Adaptación a cargas de trabajo variables</li>
+                            <li>• Aprovechamiento de hardware adicional</li>
+                            <li>• Distribución en múltiples máquinas</li>
+                            <li>• Elasticidad en la nube</li>
+                        </ul>
+                        <div class="mt-4 bg-green-400 p-3 rounded">
+                            <strong>Ventaja:</strong> Agregar más recursos = mayor capacidad de procesamiento.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-green-500">
+                        <h4 class="font-semibold text-gray-800 mb-3">
+                            <i class="fas fa-server text-green-500 mr-2"></i>
+                            Arquitecturas Modernas
+                        </h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• Microservicios distribuidos</li>
+                            <li>• Contenedores y orquestación</li>
+                            <li>• Computación en la nube</li>
+                            <li>• Edge computing</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg p-6 text-white">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-dollar-sign text-4xl mb-3"></i>
+                            <h3 class="text-xl font-semibold">Eficiencia Económica</h3>
+                        </div>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Mejor ROI del hardware existente</li>
+                            <li>• Reducción en costos de infraestructura</li>
+                            <li>• Menor consumo energético por tarea</li>
+                            <li>• Optimización de recursos cloud</li>
+                        </ul>
+                        <div class="mt-4 bg-purple-400 p-3 rounded">
+                            <strong>Ahorro:</strong> Usar 4 cores al 100% vs 1 core al 25% es más eficiente.
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md border-l-4 border-purple-500">
+                        <h4 class="font-semibold text-gray-800 mb-3">
+                            <i class="fas fa-leaf text-purple-500 mr-2"></i>
+                            Sostenibilidad
+                        </h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• Menor tiempo de CPU = menos energía</li>
+                            <li>• Optimización de centros de datos</li>
+                            <li>• Reducción de huella de carbono</li>
+                            <li>• Uso eficiente de recursos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg p-6 text-white">
+                <h3 class="text-2xl font-semibold text-center mb-4">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    Necesidad Actual
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6 text-sm">
+                    <div>
+                        <h4 class="font-semibold mb-2">Tendencias Tecnológicas:</h4>
+                        <ul class="space-y-1">
+                            <li>• Big Data y Analytics en tiempo real</li>
+                            <li>• Inteligencia Artificial y Machine Learning</li>
+                            <li>• IoT y procesamiento de streams</li>
+                            <li>• Realidad Virtual y Aumentada</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">Expectativas de Usuario:</h4>
+                        <ul class="space-y-1">
+                            <li>• Respuestas instantáneas</li>
+                            <li>• Procesamiento en tiempo real</li>
+                            <li>• Aplicaciones siempre disponibles</li>
+                            <li>• Experiencias fluidas y responsivas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Cómo Implementar Programación Paralela -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-tools text-orange-500 mr-3"></i>
+                ¿Cómo Implementar Programación Paralela?
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-sitemap text-blue-500 mr-2"></i>
+                            Enfoques Principales
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-blue-500 pl-4">
+                                <h4 class="font-semibold text-blue-800">1. Memoria Compartida</h4>
+                                <p class="text-sm text-gray-600">Threads que comparten el mismo espacio de memoria</p>
+                                <div class="text-xs text-blue-600 mt-1">Ejemplos: OpenMP, Pthreads, Java Threads</div>
+                            </div>
+                            <div class="border-l-4 border-green-500 pl-4">
+                                <h4 class="font-semibold text-green-800">2. Paso de Mensajes</h4>
+                                <p class="text-sm text-gray-600">Procesos independientes que se comunican via mensajes</p>
+                                <div class="text-xs text-green-600 mt-1">Ejemplos: MPI, Actor Model, Erlang</div>
+                            </div>
+                            <div class="border-l-4 border-purple-500 pl-4">
+                                <h4 class="font-semibold text-purple-800">3. Paralelismo de Datos</h4>
+                                <p class="text-sm text-gray-600">Misma operación en diferentes conjuntos de datos</p>
+                                <div class="text-xs text-purple-600 mt-1">Ejemplos: CUDA, OpenCL, MapReduce</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-list-ol text-green-500 mr-2"></i>
+                            Pasos de Implementación
+                        </h3>
+                        <ol class="space-y-3 text-gray-600">
+                            <li class="flex items-start">
+                                <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 mt-0.5">1</span>
+                                <div>
+                                    <strong>Análisis del Problema:</strong> Identificar partes paralelizables
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 mt-0.5">2</span>
+                                <div>
+                                    <strong>Diseño de la Solución:</strong> Elegir estrategia de paralelización
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-purple-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 mt-0.5">3</span>
+                                <div>
+                                    <strong>Implementación:</strong> Escribir código paralelo
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 mt-0.5">4</span>
+                                <div>
+                                    <strong>Optimización:</strong> Ajustar rendimiento y balancear carga
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 mt-0.5">5</span>
+                                <div>
+                                    <strong>Testing:</strong> Verificar correctitud y medir speedup
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-exclamation-triangle text-red-500 mr-2"></i>
+                            Desafíos Comunes
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="bg-red-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2">Race Conditions</h4>
+                                <p class="text-sm text-red-700">Múltiples threads accediendo al mismo recurso simultáneamente</p>
+                                <div class="text-xs text-red-600 mt-1">Solución: Locks, Semáforos, Atomic Operations</div>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 mb-2">Deadlocks</h4>
+                                <p class="text-sm text-yellow-700">Threads esperando recursos que nunca se liberan</p>
+                                <div class="text-xs text-yellow-600 mt-1">Solución: Orden de locks, Timeouts, Lock-free algorithms</div>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2">Load Balancing</h4>
+                                <p class="text-sm text-blue-700">Distribución desigual de trabajo entre threads</p>
+                                <div class="text-xs text-blue-600 mt-1">Solución: Work stealing, Dynamic scheduling</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-green-500 to-blue-500 rounded-lg p-6 text-white">
+                        <h3 class="text-xl font-semibold mb-4">
+                            <i class="fas fa-lightbulb mr-2"></i>
+                            Mejores Prácticas
+                        </h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>✅ Minimizar sincronización y comunicación</li>
+                            <li>✅ Usar estructuras de datos thread-safe</li>
+                            <li>✅ Evitar false sharing en cache</li>
+                            <li>✅ Medir y perfilar el rendimiento</li>
+                            <li>✅ Considerar el overhead de creación de threads</li>
+                            <li>✅ Implementar graceful degradation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 15: Ejemplos Prácticos - Python Threading -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fab fa-python text-blue-500 mr-3"></i>
+                Ejemplo Práctico: Python Threading
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-download text-green-500 mr-2"></i>
+                            Descarga Paralela de URLs
+                        </h3>
+                        <div class="code-container">
+                            <button class="copy-btn bg-gray-700 text-white px-3 py-1 rounded text-xs hover:bg-gray-600" onclick="copyCode('python-threading')">
+                                <i class="fas fa-copy mr-1"></i>Copiar
+                            </button>
+                            <pre><code id="python-threading" class="language-python">import threading
+import requests
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+# URLs para descargar
+urls = [
+    'https://httpbin.org/delay/1',
+    'https://httpbin.org/delay/2',
+    'https://httpbin.org/delay/1',
+    'https://httpbin.org/delay/3',
+    'https://httpbin.org/delay/1'
+]
+
+def download_url(url):
+    """Descarga una URL y retorna el tiempo"""
+    start = time.time()
+    try:
+        response = requests.get(url, timeout=10)
+        end = time.time()
+        return f"✅ {url}: {response.status_code} ({end-start:.2f}s)"
+    except Exception as e:
+        end = time.time()
+        return f"❌ {url}: Error ({end-start:.2f}s)"
+
+# Versión secuencial
+def sequential_download():
+    start = time.time()
+    results = []
+    for url in urls:
+        results.append(download_url(url))
+    end = time.time()
+    print(f"Secuencial: {end-start:.2f}s")
+    return results
+
+# Versión paralela
+def parallel_download():
+    start = time.time()
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        results = list(executor.map(download_url, urls))
+    end = time.time()
+    print(f"Paralelo: {end-start:.2f}s")
+    return results
+
+# Comparación
+if __name__ == "__main__":
+    print("=== Descarga Secuencial ===")
+    seq_results = sequential_download()
+    
+    print("\n=== Descarga Paralela ===")
+    par_results = parallel_download()
+    
+    print("\n=== Resultados ===")
+    for result in par_results:
+        print(result)</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-3">
+                            <i class="fas fa-chart-bar mr-2"></i>
+                            Resultados Esperados
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-blue-700">Secuencial:</span>
+                                <span class="bg-red-200 px-2 py-1 rounded">~8 segundos</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-blue-700">Paralelo:</span>
+                                <span class="bg-green-200 px-2 py-1 rounded">~3 segundos</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-blue-700">Speedup:</span>
+                                <span class="bg-blue-200 px-2 py-1 rounded">~2.7x</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-cogs text-purple-500 mr-2"></i>
+                            Procesamiento Paralelo de Datos
+                        </h3>
+                        <div class="code-container">
+                            <button class="copy-btn bg-gray-700 text-white px-3 py-1 rounded text-xs hover:bg-gray-600" onclick="copyCode('python-processing')">
+                                <i class="fas fa-copy mr-1"></i>Copiar
+                            </button>
+                            <pre><code id="python-processing" class="language-python">import multiprocessing as mp
+import numpy as np
+import time
+
+def cpu_intensive_task(data_chunk):
+    """Tarea intensiva en CPU: calcular primos"""
+    def is_prime(n):
+        if n < 2:
+            return False
+        for i in range(2, int(n**0.5) + 1):
+            if n % i == 0:
+                return False
+        return True
+    
+    primes = []
+    for num in data_chunk:
+        if is_prime(num):
+            primes.append(num)
+    return primes
+
+def sequential_processing(data):
+    """Procesamiento secuencial"""
+    start = time.time()
+    result = cpu_intensive_task(data)
+    end = time.time()
+    return result, end - start
+
+def parallel_processing(data, num_processes=4):
+    """Procesamiento paralelo"""
+    start = time.time()
+    
+    # Dividir datos en chunks
+    chunk_size = len(data) // num_processes
+    chunks = [data[i:i + chunk_size] 
+              for i in range(0, len(data), chunk_size)]
+    
+    # Procesar en paralelo
+    with mp.Pool(processes=num_processes) as pool:
+        results = pool.map(cpu_intensive_task, chunks)
+    
+    # Combinar resultados
+    final_result = []
+    for chunk_result in results:
+        final_result.extend(chunk_result)
+    
+    end = time.time()
+    return final_result, end - start
+
+# Ejemplo de uso
+if __name__ == "__main__":
+    # Generar datos de prueba
+    data = list(range(1000, 5000))
+    
+    print("=== Procesamiento Secuencial ===")
+    seq_result, seq_time = sequential_processing(data)
+    print(f"Primos encontrados: {len(seq_result)}")
+    print(f"Tiempo: {seq_time:.2f}s")
+    
+    print("\n=== Procesamiento Paralelo ===")
+    par_result, par_time = parallel_processing(data)
+    print(f"Primos encontrados: {len(par_result)}")
+    print(f"Tiempo: {par_time:.2f}s")
+    print(f"Speedup: {seq_time/par_time:.2f}x")</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-green-800 mb-3">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            Conceptos Clave
+                        </h3>
+                        <ul class="space-y-2 text-sm text-green-700">
+                            <li>🔄 <strong>ThreadPoolExecutor:</strong> Gestión automática de threads</li>
+                            <li>🔀 <strong>Multiprocessing:</strong> Paralelismo real en CPU</li>
+                            <li>📊 <strong>Chunking:</strong> División eficiente de datos</li>
+                            <li>⚡ <strong>I/O vs CPU:</strong> Threading vs Multiprocessing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 16: Ejemplos Avanzados - GPU Computing -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-microchip text-green-500 mr-3"></i>
+                Computación en GPU y Frameworks Modernos
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-rocket text-blue-500 mr-2"></i>
+                            CUDA con Python (CuPy)
+                        </h3>
+                        <div class="code-container">
+                            <button class="copy-btn bg-gray-700 text-white px-3 py-1 rounded text-xs hover:bg-gray-600" onclick="copyCode('cuda-example')">
+                                <i class="fas fa-copy mr-1"></i>Copiar
+                            </button>
+                            <pre><code id="cuda-example" class="language-python">import cupy as cp  # GPU arrays
+import numpy as np
+import time
+
+def matrix_multiplication_comparison():
+    # Crear matrices grandes
+    size = 2000
+    
+    # CPU arrays (NumPy)
+    a_cpu = np.random.random((size, size)).astype(np.float32)
+    b_cpu = np.random.random((size, size)).astype(np.float32)
+    
+    # GPU arrays (CuPy)
+    a_gpu = cp.asarray(a_cpu)
+    b_gpu = cp.asarray(b_cpu)
+    
+    # Multiplicación en CPU
+    start = time.time()
+    c_cpu = np.dot(a_cpu, b_cpu)
+    cpu_time = time.time() - start
+    
+    # Multiplicación en GPU
+    start = time.time()
+    c_gpu = cp.dot(a_gpu, b_gpu)
+    cp.cuda.Stream.null.synchronize()  # Esperar GPU
+    gpu_time = time.time() - start
+    
+    print(f"CPU Time: {cpu_time:.3f}s")
+    print(f"GPU Time: {gpu_time:.3f}s")
+    print(f"Speedup: {cpu_time/gpu_time:.1f}x")
+    
+    return c_cpu, cp.asnumpy(c_gpu)
+
+# Procesamiento de imágenes en GPU
+def image_processing_gpu():
+    # Simular imagen (3D array: height, width, channels)
+    image = cp.random.random((1080, 1920, 3), dtype=cp.float32)
+    
+    # Filtro de desenfoque (blur)
+    kernel = cp.ones((5, 5)) / 25.0
+    
+    start = time.time()
+    
+    # Aplicar filtro a cada canal
+    blurred = cp.zeros_like(image)
+    for channel in range(3):
+        # Convolución 2D en GPU
+        blurred[:, :, channel] = cp.ndimage.convolve(
+            image[:, :, channel], kernel
+        )
+    
+    gpu_time = time.time() - start
+    print(f"GPU Image Processing: {gpu_time:.3f}s")
+    
+    return blurred
+
+if __name__ == "__main__":
+    print("=== Matrix Multiplication ===")
+    matrix_multiplication_comparison()
+    
+    print("\n=== Image Processing ===")
+    image_processing_gpu()</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-3">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            Rendimiento GPU vs CPU
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded border">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium">Multiplicación de Matrices</span>
+                                    <span class="bg-green-200 px-2 py-1 rounded text-xs">10-50x más rápido</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3 rounded border">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium">Procesamiento de Imágenes</span>
+                                    <span class="bg-green-200 px-2 py-1 rounded text-xs">5-20x más rápido</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3 rounded border">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium">Machine Learning</span>
+                                    <span class="bg-green-200 px-2 py-1 rounded text-xs">100x+ más rápido</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-brain text-purple-500 mr-2"></i>
+                            Dask para Big Data
+                        </h3>
+                        <div class="code-container">
+                            <button class="copy-btn bg-gray-700 text-white px-3 py-1 rounded text-xs hover:bg-gray-600" onclick="copyCode('dask-example')">
+                                <i class="fas fa-copy mr-1"></i>Copiar
+                            </button>
+                            <pre><code id="dask-example" class="language-python">import dask.array as da
+import dask.dataframe as dd
+import numpy as np
+import pandas as pd
+from dask.distributed import Client
+
+# Configurar cluster local
+client = Client(threads_per_worker=2, n_workers=4)
+
+def big_data_processing():
+    # Crear array grande (lazy evaluation)
+    x = da.random.random((10000, 10000), chunks=(1000, 1000))
+    
+    print(f"Array shape: {x.shape}")
+    print(f"Array chunks: {x.chunks}")
+    
+    # Operaciones lazy (no se ejecutan hasta .compute())
+    y = x + 1
+    z = y ** 2
+    result = z.mean()
+    
+    print(f"Computation graph created")
+    
+    # Ejecutar en paralelo
+    start = time.time()
+    final_result = result.compute()
+    end = time.time()
+    
+    print(f"Result: {final_result:.6f}")
+    print(f"Time: {end-start:.2f}s")
+    
+    return final_result
+
+def dataframe_processing():
+    # Simular dataset grande
+    df = dd.from_pandas(
+        pd.DataFrame({
+            'x': np.random.random(1000000),
+            'y': np.random.random(1000000),
+            'category': np.random.choice(['A', 'B', 'C'], 1000000)
+        }), 
+        npartitions=10
+    )
+    
+    # Operaciones paralelas en DataFrame
+    result = (
+        df.groupby('category')
+          .agg({'x': 'mean', 'y': 'sum'})
+          .compute()
+    )
+    
+    print("DataFrame processing result:")
+    print(result)
+    
+    return result
+
+# Procesamiento de múltiples archivos
+def parallel_file_processing():
+    # Leer múltiples archivos CSV en paralelo
+    # df = dd.read_csv('data/*.csv')
+    
+    # Simular con datos en memoria
+    dfs = []
+    for i in range(5):
+        df_part = pd.DataFrame({
+            'value': np.random.random(100000),
+            'timestamp': pd.date_range('2023-01-01', periods=100000, freq='1min')
+        })
+        dfs.append(df_part)
+    
+    # Concatenar y procesar
+    df = dd.from_pandas(pd.concat(dfs), npartitions=10)
+    
+    # Análisis temporal paralelo
+    daily_stats = (
+        df.set_index('timestamp')
+          .resample('1D')
+          .agg({'value': ['mean', 'std', 'count']})
+          .compute()
+    )
+    
+    print("Daily statistics computed")
+    return daily_stats
+
+if __name__ == "__main__":
+    print("=== Big Data Array Processing ===")
+    big_data_processing()
+    
+    print("\n=== DataFrame Processing ===")
+    dataframe_processing()
+    
+    print("\n=== File Processing ===")
+    parallel_file_processing()
+    
+    client.close()</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg p-6 text-white">
+                        <h3 class="text-lg font-semibold mb-3">
+                            <i class="fas fa-tools mr-2"></i>
+                            Herramientas Modernas
+                        </h3>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <h4 class="font-semibold mb-2">GPU Computing:</h4>
+                                <ul class="space-y-1">
+                                    <li>• CuPy (CUDA + Python)</li>
+                                    <li>• PyTorch (Deep Learning)</li>
+                                    <li>• TensorFlow (ML)</li>
+                                    <li>• Numba (JIT compilation)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Distributed Computing:</h4>
+                                <ul class="space-y-1">
+                                    <li>• Dask (Python)</li>
+                                    <li>• Ray (ML/AI)</li>
+                                    <li>• Apache Spark</li>
+                                    <li>• Kubernetes Jobs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 17: Mejores Prácticas y Patrones -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-star text-yellow-500 mr-3"></i>
+                Mejores Prácticas y Patrones de Diseño
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-shield-alt text-green-500 mr-2"></i>
+                            Patrones de Concurrencia
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-blue-500 pl-4">
+                                <h4 class="font-semibold text-blue-800">Producer-Consumer</h4>
+                                <p class="text-sm text-gray-600">Separar generación y procesamiento de datos</p>
+                                <div class="text-xs text-blue-600 mt-1">Uso: Pipelines de datos, streaming</div>
+                            </div>
+                            <div class="border-l-4 border-green-500 pl-4">
+                                <h4 class="font-semibold text-green-800">Worker Pool</h4>
+                                <p class="text-sm text-gray-600">Pool fijo de workers para procesar tareas</p>
+                                <div class="text-xs text-green-600 mt-1">Uso: Servidores web, procesamiento batch</div>
+                            </div>
+                            <div class="border-l-4 border-purple-500 pl-4">
+                                <h4 class="font-semibold text-purple-800">Fork-Join</h4>
+                                <p class="text-sm text-gray-600">Dividir trabajo y combinar resultados</p>
+                                <div class="text-xs text-purple-600 mt-1">Uso: Algoritmos divide y vencerás</div>
+                            </div>
+                            <div class="border-l-4 border-red-500 pl-4">
+                                <h4 class="font-semibold text-red-800">Actor Model</h4>
+                                <p class="text-sm text-gray-600">Entidades independientes que se comunican por mensajes</p>
+                                <div class="text-xs text-red-600 mt-1">Uso: Sistemas distribuidos, microservicios</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-lock text-red-500 mr-2"></i>
+                            Sincronización Segura
+                        </h3>
+                        <div class="code-container">
+                            <button class="copy-btn bg-gray-700 text-white px-3 py-1 rounded text-xs hover:bg-gray-600" onclick="copyCode('sync-example')">
+                                <i class="fas fa-copy mr-1"></i>Copiar
+                            </button>
+                            <pre><code id="sync-example" class="language-python"># Ejemplo: Contador thread-safe
+import threading
+from collections import deque
+import time
+
+class ThreadSafeCounter:
+    def __init__(self):
+        self._value = 0
+        self._lock = threading.Lock()
+    
+    def increment(self):
+        with self._lock:
+            self._value += 1
+    
+    def get_value(self):
+        with self._lock:
+            return self._value
+
+# Producer-Consumer con Queue
+from queue import Queue
+
+def producer(queue, items):
+    for item in items:
+        queue.put(item)
+        time.sleep(0.1)
+    queue.put(None)  # Señal de fin
+
+def consumer(queue, results):
+    while True:
+        item = queue.get()
+        if item is None:
+            break
+        # Procesar item
+        processed = item ** 2
+        results.append(processed)
+        queue.task_done()
+
+# Uso
+queue = Queue(maxsize=10)
+results = []
+data = range(1, 11)
+
+# Crear threads
+producer_thread = threading.Thread(
+    target=producer, args=(queue, data)
+)
+consumer_thread = threading.Thread(
+    target=consumer, args=(queue, results)
+)
+
+# Ejecutar
+producer_thread.start()
+consumer_thread.start()
+
+producer_thread.join()
+consumer_thread.join()
+
+print(f"Resultados: {results}")</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-tachometer-alt text-orange-500 mr-2"></i>
+                            Optimización de Rendimiento
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2">📊 Profiling y Medición</h4>
+                                <ul class="text-sm text-blue-700 space-y-1">
+                                    <li>• Usar herramientas de profiling (cProfile, perf)</li>
+                                    <li>• Medir tiempo real vs tiempo de CPU</li>
+                                    <li>• Identificar cuellos de botella</li>
+                                    <li>• Monitorear uso de memoria</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">⚡ Optimizaciones Comunes</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>• Minimizar context switching</li>
+                                    <li>• Usar estructuras lock-free cuando sea posible</li>
+                                    <li>• Optimizar localidad de datos (cache-friendly)</li>
+                                    <li>• Balancear carga dinámicamente</li>
+                                </ul>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 mb-2">🎯 Escalabilidad</h4>
+                                <ul class="text-sm text-yellow-700 space-y-1">
+                                    <li>• Diseñar para múltiples cores</li>
+                                    <li>• Considerar NUMA topology</li>
+                                    <li>• Implementar backpressure</li>
+                                    <li>• Usar async I/O cuando sea apropiado</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-red-500 to-orange-500 rounded-lg p-6 text-white">
+                        <h3 class="text-xl font-semibold mb-4">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Errores Comunes a Evitar
+                        </h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>❌ Crear demasiados threads (overhead)</li>
+                            <li>❌ Compartir estado mutable sin sincronización</li>
+                            <li>❌ Usar locks de grano muy fino o muy grueso</li>
+                            <li>❌ No considerar el false sharing</li>
+                            <li>❌ Ignorar el overhead de comunicación</li>
+                            <li>❌ No tener estrategia de manejo de errores</li>
+                            <li>❌ Optimización prematura sin medición</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 18: Herramientas y Frameworks -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-toolbox text-blue-500 mr-3"></i>
+                Herramientas y Frameworks Modernos
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Python Ecosystem -->
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fab fa-python text-blue-500 mr-2"></i>
+                        Python
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="border-l-4 border-blue-500 pl-3">
+                            <h4 class="font-semibold text-blue-800">Threading & Async</h4>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• concurrent.futures</li>
+                                <li>• asyncio</li>
+                                <li>• threading</li>
+                                <li>• multiprocessing</li>
+                            </ul>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-3">
+                            <h4 class="font-semibold text-green-800">Distributed</h4>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• Dask</li>
+                                <li>• Ray</li>
+                                <li>• Celery</li>
+                                <li>• PySpark</li>
+                            </ul>
+                        </div>
+                        <div class="border-l-4 border-purple-500 pl-3">
+                            <h4 class="font-semibold text-purple-800">GPU Computing</h4>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• CuPy</li>
+                                <li>• Numba</li>
+                                <li>• PyTorch</li>
+                                <li>• TensorFlow</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Java Ecosystem -->
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fab fa-java text-red-500 mr-2"></i>
+                        Java/JVM
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="border-l-4 border-red-500 pl-3">
+                            <h4 class="font-semibold text-red-800">Core Java</h4>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• java.util.concurrent</li>
+                                <li>• ForkJoinPool</li>
+                                <li>• CompletableFuture</li>
+                                <li>• Parallel Streams</li>
+                            </ul>
+                        </div>
+                        <div class="border-l-4 border-orange-500 pl-3">
+                            <h4 class="font-semibold text-orange-800">Frameworks</h4>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• Akka (Actor Model)</li>
+                                <li>• RxJava (Reactive)</li>
+                                <li>• Vert.x (Event-driven)</li>
+                                <li>• Spring WebFlux</li>
+                            </ul>
+                        </div>
+                        <div class="border-l-4 border-yellow-500 pl-3">
+                            <h4 class="font-semibold text-yellow-800">Big Data</h4>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• Apache Spark</li>
+                                <li>• Apache Flink</li>
+                                <li>• Hazelcast</li>
+                                <li>• Chronicle Map</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Other Languages -->
+                <div class="bg-white rounded-lg p-6 shadow-md">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-code text-green-500 mr-2"></i>
+                        Otros Lenguajes
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="border-l-4 border-blue-500 pl-3">
+                            <h4 class="font-semibold text-blue-800">C/C++</h4>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• OpenMP</li>
+                                <li>• MPI</li>
+                                <li>• TBB (Intel)</li>
+                                <li>• std::thread</li>
+                            </ul>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-3">
+                            <h4 class="font-semibold text-green-800">Go</h4>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• Goroutines</li>
+                                <li>• Channels</li>
+                                <li>• sync package</li>
+                                <li>• Worker pools</li>
+                            </ul>
+                        </div>
+                        <div class="border-l-4 border-purple-500 pl-3">
+                            <h4 class="font-semibold text-purple-800">Rust</h4>
+                            <ul class="text-sm text-gray-600 mt-1">
+                                <li>• std::thread</li>
+                                <li>• Tokio (async)</li>
+                                <li>• Rayon (data parallelism)</li>
+                                <li>• Crossbeam</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cloud and Infrastructure -->
+            <div class="mt-8 grid md:grid-cols-2 gap-6">
+                <div class="bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg p-6 text-white">
+                    <h3 class="text-xl font-semibold mb-4">
+                        <i class="fas fa-cloud text-white mr-2"></i>
+                        Cloud & Orquestación
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <h4 class="font-semibold mb-2">Containers:</h4>
+                            <ul class="space-y-1">
+                                <li>• Docker Swarm</li>
+                                <li>• Kubernetes Jobs</li>
+                                <li>• Apache Mesos</li>
+                                <li>• Nomad</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">Serverless:</h4>
+                            <ul class="space-y-1">
+                                <li>• AWS Lambda</li>
+                                <li>• Google Cloud Functions</li>
+                                <li>• Azure Functions</li>
+                                <li>• OpenFaaS</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-green-500 to-teal-500 rounded-lg p-6 text-white">
+                    <h3 class="text-xl font-semibold mb-4">
+                        <i class="fas fa-database text-white mr-2"></i>
+                        Bases de Datos Paralelas
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <h4 class="font-semibold mb-2">Relacionales:</h4>
+                            <ul class="space-y-1">
+                                <li>• PostgreSQL (parallel queries)</li>
+                                <li>• MySQL Cluster</li>
+                                <li>• CockroachDB</li>
+                                <li>• TiDB</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">NoSQL:</h4>
+                            <ul class="space-y-1">
+                                <li>• MongoDB (sharding)</li>
+                                <li>• Cassandra</li>
+                                <li>• Redis Cluster</li>
+                                <li>• Elasticsearch</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 19: Casos de Estudio Reales -->
+    <div class="slide flex-col justify-center px-8">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+                <i class="fas fa-building text-purple-500 mr-3"></i>
+                Casos de Estudio: Aplicaciones Reales
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fab fa-netflix text-red-500 mr-2"></i>
+                            Netflix: Streaming a Escala
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="bg-red-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2">Desafío</h4>
+                                <p class="text-sm text-red-700">Servir contenido a 200+ millones de usuarios simultáneamente</p>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2">Solución Paralela</h4>
+                                <ul class="text-sm text-blue-700 space-y-1">
+                                    <li>• <strong>Microservicios:</strong> 1000+ servicios independientes</li>
+                                    <li>• <strong>CDN Global:</strong> Distribución paralela de contenido</li>
+                                    <li>• <strong>Reactive Streams:</strong> Procesamiento asíncrono</li>
+                                    <li>• <strong>Auto-scaling:</strong> Escalado automático basado en demanda</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">Resultados</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>✅ 99.99% de disponibilidad</li>
+                                    <li>✅ Latencia < 100ms globalmente</li>
+                                    <li>✅ Escalabilidad horizontal ilimitada</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fab fa-uber text-black mr-2"></i>
+                            Uber: Matching en Tiempo Real
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 mb-2">Desafío</h4>
+                                <p class="text-sm text-gray-700">Conectar conductores y pasajeros en tiempo real a escala global</p>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2">Solución Paralela</h4>
+                                <ul class="text-sm text-blue-700 space-y-1">
+                                    <li>• <strong>Geospatial Indexing:</strong> Búsqueda paralela por ubicación</li>
+                                    <li>• <strong>Event Streaming:</strong> Kafka para eventos en tiempo real</li>
+                                    <li>• <strong>Machine Learning:</strong> Predicción paralela de demanda</li>
+                                    <li>• <strong>Distributed Matching:</strong> Algoritmos de asignación distribuidos</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">Impacto</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>✅ Matching en < 30 segundos</li>
+                                    <li>✅ 15+ millones de viajes/día</li>
+                                    <li>✅ Optimización de rutas en tiempo real</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fab fa-google text-blue-500 mr-2"></i>
+                            Google: Búsqueda Web
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2">Desafío</h4>
+                                <p class="text-sm text-blue-700">Indexar y buscar en billones de páginas web instantáneamente</p>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">Solución Paralela</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>• <strong>MapReduce:</strong> Procesamiento distribuido masivo</li>
+                                    <li>• <strong>Bigtable:</strong> Base de datos distribuida</li>
+                                    <li>• <strong>Parallel Crawling:</strong> Rastreo web paralelo</li>
+                                    <li>• <strong>Distributed Indexing:</strong> Índices distribuidos globalmente</li>
+                                </ul>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 mb-2">Innovaciones</h4>
+                                <ul class="text-sm text-yellow-700 space-y-1">
+                                    <li>🚀 PageRank distribuido</li>
+                                    <li>🚀 Búsqueda en < 0.5 segundos</li>
+                                    <li>🚀 40,000+ búsquedas/segundo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-chart-line text-green-500 mr-2"></i>
+                            Trading de Alta Frecuencia
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">Desafío</h4>
+                                <p class="text-sm text-green-700">Ejecutar trades en microsegundos con análisis en tiempo real</p>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2">Solución Paralela</h4>
+                                <ul class="text-sm text-blue-700 space-y-1">
+                                    <li>• <strong>FPGA Programming:</strong> Paralelismo a nivel hardware</li>
+                                    <li>• <strong>Lock-free Algorithms:</strong> Estructuras sin bloqueos</li>
+                                    <li>• <strong>NUMA Optimization:</strong> Optimización de memoria</li>
+                                    <li>• <strong>Kernel Bypass:</strong> Comunicación directa de red</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-800 mb-2">Métricas Críticas</h4>
+                                <ul class="text-sm text-red-700 space-y-1">
+                                    <li>⚡ Latencia: < 10 microsegundos</li>
+                                    <li>⚡ Throughput: 1M+ mensajes/segundo</li>
+                                    <li>⚡ Jitter: < 1 microsegundo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg p-6 text-white">
+                <h3 class="text-xl font-semibold mb-4 text-center">
+                    <i class="fas fa-key mr-2"></i>
+                    Lecciones Clave de los Casos de Estudio
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6 text-sm">
+                    <div>
+                        <h4 class="font-semibold mb-2">🎯 Diseño</h4>
+                        <ul class="space-y-1">
+                            <li>• Arquitectura distribuida desde el inicio</li>
+                            <li>• Separación de responsabilidades</li>
+                            <li>• Tolerancia a fallos integrada</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">⚡ Rendimiento</h4>
+                        <ul class="space-y-1">
+                            <li>• Optimización continua basada en métricas</li>
+                            <li>• Uso de hardware especializado</li>
+                            <li>• Cacheo inteligente multinivel</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">📈 Escalabilidad</h4>
+                        <ul class="space-y-1">
+                            <li>• Auto-scaling automático</li>
+                            <li>• Particionamiento horizontal</li>
+                            <li>• Degradación elegante bajo carga</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            // Actualizar barra de progreso
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.querySelector('.progress-bar').style.width = progress + '%';
+            
+            // Actualizar contador
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            // Actualizar botones
+            document.getElementById('prevBtn').style.opacity = currentSlide === 0 ? '0.5' : '1';
+            document.getElementById('nextBtn').style.opacity = currentSlide === totalSlides - 1 ? '0.5' : '1';
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+        
+        function copyCode(button) {
+            const codeBlock = button.parentElement.querySelector('code');
+            const text = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check mr-1"></i>Copiado';
+                button.classList.add('bg-green-600');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('bg-green-600');
+                }, 2000);
+            });
+        }
+        
+        // Event listeners
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+        
+        document.getElementById('fullscreenBtn').addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        });
+        
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            // Verificar si el usuario está escribiendo en un input o textarea
+            const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
+            
+            if (e.key === 'ArrowRight' || (e.key === ' ' && !isTyping)) {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' && !isTyping) {
+                prevSlide();
+            } else if (e.key === 'Escape') {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                }
+            }
+        });
+        
+        // Quiz interactivo
+        const quizData = [
+            {
+                question: "¿Cuál es la característica principal del paradigma imperativo?",
+                options: [
+                    "Uso de funciones matemáticas puras",
+                    "Secuencia explícita de comandos que modifican el estado",
+                    "Organización en objetos y clases",
+                    "Uso de hechos y reglas lógicas"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué paradigma se basa en el cálculo lambda?",
+                options: [
+                    "Orientado a Objetos",
+                    "Imperativo",
+                    "Funcional",
+                    "Lógico"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Cuáles son los pilares fundamentales de la POO?",
+                options: [
+                    "Variables, funciones, bucles, condicionales",
+                    "Hechos, reglas, consultas, inferencia",
+                    "Encapsulación, herencia, polimorfismo, abstracción",
+                    "Observables, streams, operadores, suscriptores"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué diferencia principal existe entre programación paralela y distribuida?",
+                options: [
+                    "Paralela usa múltiples cores, distribuida usa múltiples máquinas",
+                    "Paralela es más rápida que distribuida",
+                    "Distribuida solo funciona en la nube",
+                    "No hay diferencias significativas"
+                ],
+                correct: 0
+            },
+            {
+                question: "¿Cuál es un desafío común en la programación distribuida?",
+                options: [
+                    "Falta de herramientas de desarrollo",
+                    "Consistencia de datos y latencia de red",
+                    "Imposibilidad de usar bases de datos",
+                    "Limitaciones de memoria"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué paradigma utiliza Prolog principalmente?",
+                options: [
+                    "Funcional",
+                    "Lógico",
+                    "Reactivo",
+                    "Imperativo"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es una ventaja clave del paradigma reactivo?",
+                options: [
+                    "Simplicidad conceptual",
+                    "Manejo eficiente de flujos de datos asincrónicos",
+                    "Facilidad de depuración",
+                    "Menor uso de memoria"
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let quizCompleted = false;
+
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            quizCompleted = false;
+            const questionContainer = document.getElementById('question-container');
+            const resultsContainer = document.getElementById('results-container');
+            if (questionContainer) questionContainer.style.display = 'block';
+            if (resultsContainer) resultsContainer.classList.add('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = quizData[currentQuestionIndex];
+            const questionText = document.getElementById('question-text');
+            const currentQuestionSpan = document.getElementById('current-question');
+            const totalQuestionsSpan = document.getElementById('total-questions');
+            
+            if (questionText) questionText.textContent = question.question;
+            if (currentQuestionSpan) currentQuestionSpan.textContent = currentQuestionIndex + 1;
+            if (totalQuestionsSpan) totalQuestionsSpan.textContent = quizData.length;
+
+            const optionsContainer = document.getElementById('options-container');
+            if (optionsContainer) {
+                optionsContainer.innerHTML = '';
+
+                question.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option-item p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-blue-50 transition-colors';
+                    optionElement.innerHTML = `
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="question-${currentQuestionIndex}" value="${index}" class="mr-3">
+                            <span>${option}</span>
+                        </label>
+                    `;
+                    optionsContainer.appendChild(optionElement);
+
+                    optionElement.addEventListener('click', () => {
+                        const radio = optionElement.querySelector('input[type="radio"]');
+                        radio.checked = true;
+                        updateNavigationButtons();
+                    });
+                });
+            }
+
+            updateNavigationButtons();
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            if (prevBtn) prevBtn.disabled = currentQuestionIndex === 0;
+            
+            const selectedOption = document.querySelector(`input[name="question-${currentQuestionIndex}"]:checked`);
+            if (nextBtn) nextBtn.disabled = !selectedOption;
+            
+            if (nextBtn) {
+                if (currentQuestionIndex === quizData.length - 1) {
+                    nextBtn.innerHTML = 'Finalizar<i class="fas fa-check ml-1"></i>';
+                } else {
+                    nextBtn.innerHTML = 'Siguiente<i class="fas fa-arrow-right ml-1"></i>';
+                }
+            }
+        }
+
+        function nextQuestion() {
+            const selectedOption = document.querySelector(`input[name="question-${currentQuestionIndex}"]:checked`);
+            if (selectedOption) {
+                userAnswers[currentQuestionIndex] = parseInt(selectedOption.value);
+                
+                if (currentQuestionIndex < quizData.length - 1) {
+                    currentQuestionIndex++;
+                    showQuestion();
+                } else {
+                    showResults();
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+                
+                // Restaurar respuesta anterior si existe
+                if (userAnswers[currentQuestionIndex] !== undefined) {
+                    const radio = document.querySelector(`input[name="question-${currentQuestionIndex}"][value="${userAnswers[currentQuestionIndex]}"]`);
+                    if (radio) radio.checked = true;
+                    updateNavigationButtons();
+                }
+            }
+        }
+
+        function showResults() {
+            let correctAnswers = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === quizData[index].correct) {
+                    correctAnswers++;
+                }
+            });
+
+            const percentage = Math.round((correctAnswers / quizData.length) * 100);
+            
+            const questionContainer = document.getElementById('question-container');
+            const resultsContainer = document.getElementById('results-container');
+            
+            if (questionContainer) questionContainer.style.display = 'none';
+            if (resultsContainer) resultsContainer.classList.remove('hidden');
+            
+            const finalScore = document.getElementById('final-score');
+            if (finalScore) finalScore.textContent = `${correctAnswers}/${quizData.length} (${percentage}%)`;
+            
+            const scoreEmoji = document.getElementById('score-emoji');
+            const scoreMessage = document.getElementById('score-message');
+            
+            if (percentage >= 80) {
+                if (scoreEmoji) scoreEmoji.textContent = '🎉';
+                if (scoreMessage) scoreMessage.textContent = '¡Excelente! Tienes un gran dominio de los paradigmas de programación.';
+            } else if (percentage >= 60) {
+                if (scoreEmoji) scoreEmoji.textContent = '👍';
+                if (scoreMessage) scoreMessage.textContent = '¡Bien hecho! Tienes una buena comprensión de los conceptos.';
+            } else {
+                if (scoreEmoji) scoreEmoji.textContent = '📚';
+                if (scoreMessage) scoreMessage.textContent = 'Sigue estudiando. Los paradigmas de programación requieren práctica.';
+            }
+        }
+
+        // Demo reactivo
+        function initReactiveDemo() {
+            const reactiveInput = document.getElementById('reactiveInput');
+            const charStream = document.getElementById('charStream');
+            const wordCount = document.getElementById('wordCount');
+            
+            if (reactiveInput && charStream && wordCount) {
+                reactiveInput.addEventListener('input', (event) => {
+                    const text = event.target.value;
+                    
+                    // Stream de caracteres
+                    const chars = text.split('').map(char => char === ' ' ? '␣' : char).join(' ');
+                    charStream.textContent = chars || '(vacío)';
+                    
+                    // Contador de palabras
+                    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+                    wordCount.textContent = words;
+                });
+            }
+        }
+
+        // Inicializar todo
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicializar quiz
+            const nextBtnQuiz = document.getElementById('next-btn');
+            const prevBtnQuiz = document.getElementById('prev-btn');
+            const restartBtn = document.getElementById('restart-quiz');
+            
+            if (nextBtnQuiz) nextBtnQuiz.addEventListener('click', nextQuestion);
+            if (prevBtnQuiz) prevBtnQuiz.addEventListener('click', prevQuestion);
+            if (restartBtn) restartBtn.addEventListener('click', initQuiz);
+            
+            // Inicializar demo reactivo
+            initReactiveDemo();
+            
+            // Inicializar quiz si estamos en la slide correcta
+            setTimeout(() => {
+                if (document.getElementById('quiz-container')) {
+                    initQuiz();
+                }
+            }, 100);
+        });
+
+        // Inicializar
+        showSlide(0);
+    </script>
+</body>
+</html>
